@@ -1,5 +1,77 @@
 [
   {
+    "event_id": "13",
+    "en_abbr": "pyladieskh202612",
+    "title": "當 AI 越來越強、開發越來越快：我們該如何守住安全的邊界？",
+    "datetimes": [
+      {
+        "timeslot": 1,
+        "datetime_start": "2026-12-22 19:00:00",
+        "datetime_end": "2026-12-22 21:30:00"
+      }
+    ],
+    "locations": [
+      {
+        "id": "kaohsiung-easy-study-space",
+        "name": "好學空間 (Easy Study Space)",
+        "address": "高雄市新興區中正二路182號14樓之1 (捷運文化中心站1號出口)",
+        "is_online": false
+      },
+      {
+        "id": "taipei-dcard",
+        "name": "Dcard",
+        "address": "台北市大安區光復南路 102 號 14 樓 (捷運國父紀念館站1號出口)",
+        "is_online": false
+      },
+      {
+        "id": "online",
+        "name": "線上活動",
+        "is_online": true
+      }
+    ],
+    "speakers": [
+      {
+        "timeslot": 1,
+        "speaker": "Amice",
+        "info": {
+          "name": "林庭羽 (Amice Lin)",
+          "intro": "現職資料科學家，於產業中從事AI與資料相關實務工作，專注於 Python、SQL、GenAI 與機器學習應用以及AI safety議題，也在PyLadies社群擔任志工協助入門工作坊和其他活動。具心理學與認知神經科學背景，對 AI、模型與人類大腦的運作皆抱持高度興趣。相信人生不是線性前進，探索本身就是一種成長與理解的過程。希望透過社群分享與交流，讓大家都能找到自己適合的位置。",
+          "social_links": {
+            "linkedin": "https://www.linkedin.com/in/tylin-amice/"
+          },
+          "photo": ""
+        }
+      },
+      {
+        "timeslot": 1,
+        "speaker": "MarsW",
+        "info": {
+          "name": "Mars Weng (MarsW)",
+          "intro": "在電商領域多年的資料工程師，目前專注於資料平台與後端系統開發。技術領域涵蓋 Data Pipeline（PySpark、Airflow、Web Crawling）、資料基礎架構設計（Data Infrastructure Design），也有帶領團隊的經驗。相信技術的價值不只在於解決問題，更在於幫助他人成長。除了開發工作之外，也長期投入技術教育與社群推廣，致力於降低學習門檻，讓更多人能夠透過程式設計解決實際問題。目前擔任 PyLadies Kaohsiung Organizer 與講師，負責 Python 入門工作坊設計與教學，並持續分享網路爬蟲、資料工程及資料相關技術知識，協助更多學習者建立實務能力。也曾擔任 PyLadies Taiwan Organizer、講師組組長與講師，參與社群經營、講師培育及工作坊設計。",
+          "social_links": {
+            "linkedin": "",
+            "email": ""
+          },
+          "photo": ""
+        }
+      }
+    ],
+    "register_links": [
+      "https://pyladies-kaohsiung.kktix.cc/events/pyladieskh202612"
+    ],
+    "recap_links": [],
+    "topic": {
+      "id": "tech",
+      "name": "技術經驗分享",
+      "category": "talk"
+    },
+    "target_audiences": [
+      "初學者",
+      "進階者",
+      "有實務經驗者"
+    ]
+  },
+  {
     "event_id": "12",
     "en_abbr": "pyladieskh202611",
     "title": "Python 入門工作坊",
