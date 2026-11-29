@@ -1,0 +1,36 @@
+{
+  "event_id": "13",
+  "en_abbr": "pyladieskh202612",
+  "title": "當 AI 越來越強、開發越來越快：我們該如何守住安全的邊界？",
+  "datetimes": [
+    {
+      "timeslot": 1,
+      "datetime_start": "2026-12-22 19:00:00",
+      "datetime_end": "2026-12-22 21:30:00"
+    }
+  ],
+  "locations": [
+    "kaohsiung-easy-study-space",
+    "taipei-dcard",
+    "online"
+  ],
+  "speakers": [
+    {
+      "timeslot": 1,
+      "speaker": "Amice"
+    },
+    {
+      "timeslot": 1,
+      "speaker": "MarsW"
+    }
+  ],
+  "register_links": [
+    "https://pyladies-kaohsiung.kktix.cc/events/pyladieskh202612"
+  ],
+  "topic_id": "tech",
+  "target_audiences": [
+    "初學者",
+    "進階者",
+    "有實務經驗者"
+  ]
+}

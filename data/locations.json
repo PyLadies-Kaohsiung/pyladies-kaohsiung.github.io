@@ -46,5 +46,17 @@
     "address": "高雄市前鎮區復興四路12號 (高雄軟體科技園區A棟)",
     "map_url": "https://docs.google.com/presentation/d/1a2uAkVAg_n5zVMy3wG20ZCV-u2SV3COyGku-eA7Lg0E/edit?usp=sharing",
     "is_online": false
+  },
+  {
+    "id": "kaohsiung-easy-study-space",
+    "name": "好學空間 (Easy Study Space)",
+    "address": "高雄市新興區中正二路182號14樓之1 (捷運文化中心站1號出口)",
+    "is_online": false
+  },
+  {
+    "id": "taipei-dcard",
+    "name": "Dcard",
+    "address": "台北市大安區光復南路 102 號 14 樓 (捷運國父紀念館站1號出口)",
+    "is_online": false
   }
 ]
