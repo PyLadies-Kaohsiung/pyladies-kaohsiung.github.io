@@ -313,6 +313,26 @@ def render_event_page(ev: dict, content: str = "") -> str:
         if content
         else ""
     )
+    # Speakers may not be announced yet; leave both blocks out until they are.
+    speaker_row = (
+        f"""          <dt><i class="bi bi-mic"></i>講者</dt>
+          <dd><ul>{speaker_names}</ul></dd>
+
+"""
+        if speakers
+        else ""
+    )
+    speakers_html = (
+        f"""        <div class="event-page-content">
+          <h2>講者介紹</h2>
+          <ul class="event-dialog-speakers">
+{speaker_items}
+          </ul>
+        </div>
+"""
+        if speakers
+        else ""
+    )
     image = cover_url(ev)
     image_alt = title if ev.get("cover") else f"{SITE_NAME} Logo"
     cover_html = (
@@ -436,22 +456,13 @@ def render_event_page(ev: dict, content: str = "") -> str:
           <dt><i class="bi bi-geo-alt"></i>地點</dt>
           <dd><ul>{location_items}</ul></dd>
 
-          <dt><i class="bi bi-mic"></i>講者</dt>
-          <dd><ul>{speaker_names}</ul></dd>
-
-          <dt><i class="bi bi-people"></i>適合對象</dt>
+{speaker_row}          <dt><i class="bi bi-people"></i>適合對象</dt>
           <dd><ul class="event-card-tags">{tag_items}</ul></dd>
         </dl>
 
         {recap_html}
 
-{content_html}        <div class="event-page-content">
-          <h2>講者介紹</h2>
-          <ul class="event-dialog-speakers">
-{speaker_items}
-          </ul>
-        </div>
-
+{content_html}{speakers_html}
         {register_html}
       </article>
     </div>

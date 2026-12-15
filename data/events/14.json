@@ -1,0 +1,34 @@
+{
+  "event_id": "14",
+  "en_abbr": "pyladieskh202701",
+  "title": "職涯交流：資料工程師的工作日常與職涯選擇",
+  "datetimes": [
+    {
+      "timeslot": 1,
+      "datetime_start": "2027-01-13 19:00:00",
+      "datetime_end": "2027-01-13 21:00:00"
+    }
+  ],
+  "locations": [
+    "taipei-appier",
+    "online"
+  ],
+  "speakers": [
+    {
+      "timeslot": 1,
+      "speaker": "Denise"
+    },
+    {
+      "timeslot": 1,
+      "speaker": "AnnieBu"
+    },
+    {
+      "timeslot": 1,
+      "speaker": "ClaireWu"
+    }
+  ],
+  "topic_id": "career",
+  "target_audiences": [
+    "有實務經驗者"
+  ]
+}

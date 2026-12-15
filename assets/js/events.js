@@ -23,10 +23,14 @@
   };
   const LANG_LABELS = { zh: "中文", en: "English", ko: "한국어", ja: "日本語" };
 
+  // Cards shown before "看更多活動" reveals the rest.
+  const UPCOMING_LIMIT = 3;
+
   const dialogEl = document.getElementById("event-dialog");
   const dialogBodyEl = document.getElementById("event-dialog-body");
   let allEvents = [];
   let allConnections = [];
+  let upcomingItems = [];
   let pastItems = [];
   let currentYear = "all";
   let currentCategory = "all";
@@ -75,9 +79,16 @@
     past.sort((a, b) => itemStart(b) - itemStart(a));
     pastItems = past;
 
+    upcomingItems = upcoming;
     document.getElementById("upcoming-list").innerHTML = upcoming.length
-      ? upcoming.map((it) => cardFor(it, true)).join("")
+      ? upcoming
+          .slice(0, UPCOMING_LIMIT)
+          .map((it) => cardFor(it, true))
+          .join("")
       : `<li class="event-empty">目前沒有即將舉辦的活動，歡迎追蹤<a href='https://www.facebook.com/pyladies.kaohsiung' target='_blank'>粉絲專頁</a>獲得最新消息</li>`;
+
+    const moreEl = document.getElementById("upcoming-more");
+    if (moreEl) moreEl.hidden = upcoming.length <= UPCOMING_LIMIT;
 
     const years = Array.from(new Set(past.map(itemYear))).sort((a, b) => b - a);
     if (years.length > 0) currentYear = String(years[0]);
@@ -306,7 +317,13 @@
           <li><i class="bi bi-geo-alt"></i><span>${escapeHtml(
             locationStr
           )}</span></li>
-          <li><i class="bi bi-mic"></i><span>${escapeHtml(speakerStr)}</span></li>
+          ${
+            speakerStr
+              ? `<li><i class="bi bi-mic"></i><span>${escapeHtml(
+                  speakerStr
+                )}</span></li>`
+              : ""
+          }
         </ul>
         ${
           actions.length
@@ -347,7 +364,13 @@
           <li><i class="bi bi-geo-alt"></i><span>${escapeHtml(
             locationStr
           )}</span></li>
-          <li><i class="bi bi-mic"></i><span>${escapeHtml(speakerStr)}</span></li>
+          ${
+            speakerStr
+              ? `<li><i class="bi bi-mic"></i><span>${escapeHtml(
+                  speakerStr
+                )}</span></li>`
+              : ""
+          }
         </ul>
         <i class="bi bi-chevron-right event-card-list-arrow" aria-hidden="true"></i>
       </li>
@@ -456,6 +479,25 @@
         renderYearFilter();
         renderPastList();
       });
+
+    const moreEl = document.getElementById("upcoming-more");
+    if (moreEl) {
+      moreEl.addEventListener("click", () => {
+        const listEl = document.getElementById("upcoming-list");
+        listEl.insertAdjacentHTML(
+          "beforeend",
+          upcomingItems
+            .slice(UPCOMING_LIMIT)
+            .map((it) => cardFor(it, true))
+            .join("")
+        );
+        moreEl.hidden = true;
+        // The button is gone, so move keyboard focus to the first new card.
+        const first = listEl.children[UPCOMING_LIMIT];
+        const target = first && (first.querySelector("a") || first);
+        if (target) target.focus({ preventScroll: true });
+      });
+    }
 
     const categoryEl = document.getElementById("past-category-filter");
     if (categoryEl) {

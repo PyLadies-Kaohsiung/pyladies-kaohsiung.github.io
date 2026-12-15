@@ -9,6 +9,34 @@
     "photo": ""
   },
   {
+    "handle": "AnnieBu",
+    "name": "Annie Bu",
+    "intro": "職涯始終圍繞著「資料」打轉。踏入職場 10 多年來，累積了從機器學習、大規模資料分析到資料工程等實務經驗。一路走過天文、資安及社群聆聽等領域，待過不同規模的公司，從台商到外商，有過帶領團隊的經驗，並與來自不同國家及文化背景的夥伴共事。工作之外，喜歡跑不同的社群，與各式各樣的人交流，也享受參與社群、擔任志工的過程，曾因緣際會擔任 PyLadies Taiwan 的 Co-organizer。最近正在摸索適合自己的 Agentic Workflow，試著和 AI 好好協作。關於我的其他關鍵字：#Traveling #Dancing #Cattitude",
+    "social_links": {
+      "linkedin": "https://www.linkedin.com/in/anyibu/"
+    },
+    "photo": ""
+  },
+  {
+    "handle": "ClaireWu",
+    "name": "Claire Wu",
+    "intro": "現任 SHOPLINE 資深資料工程師，日常工作是和即時資料串流（Streaming）與雲端資料平台打交道，確保海量數據能穩定、低延遲地流動。求學時期念的是成大交管系與台大土木所交通工程組，職涯從專案管理與營運數據分析起步，曾任職於共享機車（WeMo、GoShare）與影音串流平台（LINE TV）。在接觸過不同資料角色後，發現自己更著迷於資料背後的系統設計與穩定性，進而走進資料基礎建設的世界，專注於用 Python、Kafka、RisingWave 與 Kubernetes 打造高效率的資料管線。",
+    "social_links": {
+      "fb": "https://www.facebook.com/wu.hua.yan.977218/",
+      "linkedin": "https://www.linkedin.com/in/claire-wu-15379714a/"
+    },
+    "photo": ""
+  },
+  {
+    "handle": "Denise",
+    "name": "Denise",
+    "intro": "擁有近 10 年數學與心理學背景，現任數據工程師，累積近 3 年實務經驗，並積極參與社群活動。專注於 Python、Computer Vision 與 Data Pipeline 開發，最近最大的樂趣，是把 AI agent 放進框架裡，觀察它的行為，並研究如何讓扣分趨近於零、加分無限大。",
+    "social_links": {
+      "linkedin": "https://www.linkedin.com/in/shu-wen-cheng-781466285/"
+    },
+    "photo": ""
+  },
+  {
     "handle": "GT",
     "name": "GT Chang",
     "intro": "現職為社群產業數據分析師（Data Analyst）。身為商科兼外文科系背景，卻被數據與程式的世界深深吸引，希望能藉由自己的故事與經歷，鼓勵更多學弟妹們走出自己的路。曾任職於電商、遊戲與輿情產業。目前兼任 PyLadies 入門工作坊講師、1111 平台 Python 家教老師，並在「商業分析師的隨筆記」部落格中記錄著自己一路遇到的職涯大小事。",
@@ -45,7 +73,7 @@
     "name": "Mars Weng (MarsW)",
     "intro": "在電商領域多年的資料工程師，目前專注於資料平台與後端系統開發。技術領域涵蓋 Data Pipeline（PySpark、Airflow、Web Crawling）、資料基礎架構設計（Data Infrastructure Design），也有帶領團隊的經驗。相信技術的價值不只在於解決問題，更在於幫助他人成長。除了開發工作之外，也長期投入技術教育與社群推廣，致力於降低學習門檻，讓更多人能夠透過程式設計解決實際問題。目前擔任 PyLadies Kaohsiung Organizer 與講師，負責 Python 入門工作坊設計與教學，並持續分享網路爬蟲、資料工程及資料相關技術知識，協助更多學習者建立實務能力。也曾擔任 PyLadies Taiwan Organizer、講師組組長與講師，參與社群經營、講師培育及工作坊設計。",
     "social_links": {
-      "linkedin": "",
+      "linkedin": "https://tw.linkedin.com/in/marsw",
       "email": ""
     },
     "photo": ""

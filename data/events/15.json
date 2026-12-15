@@ -1,0 +1,26 @@
+{
+  "event_id": "15",
+  "en_abbr": "pyladieskh202702",
+  "title": "Meshtastic 體驗工作坊",
+  "datetimes": [
+    {
+      "timeslot": 1,
+      "datetime_start": "2027-02-20 13:00:00",
+      "datetime_end": "2027-02-20 17:00:00"
+    }
+  ],
+  "locations": [
+    "kaohsiung-cgark"
+  ],
+  "speakers": [
+    {
+      "timeslot": 1,
+      "speaker": "MarsW"
+    }
+  ],
+  "topic_id": "tech",
+  "target_audiences": [
+    "零經驗",
+    "初學者"
+  ]
+}

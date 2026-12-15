@@ -1,0 +1,9 @@
+{
+  "name": "Claire Wu",
+  "intro": "現任 SHOPLINE 資深資料工程師，日常工作是和即時資料串流（Streaming）與雲端資料平台打交道，確保海量數據能穩定、低延遲地流動。求學時期念的是成大交管系與台大土木所交通工程組，職涯從專案管理與營運數據分析起步，曾任職於共享機車（WeMo、GoShare）與影音串流平台（LINE TV）。在接觸過不同資料角色後，發現自己更著迷於資料背後的系統設計與穩定性，進而走進資料基礎建設的世界，專注於用 Python、Kafka、RisingWave 與 Kubernetes 打造高效率的資料管線。",
+  "social_links": {
+    "fb": "https://www.facebook.com/wu.hua.yan.977218/",
+    "linkedin": "https://www.linkedin.com/in/claire-wu-15379714a/"
+  },
+  "photo": ""
+}
