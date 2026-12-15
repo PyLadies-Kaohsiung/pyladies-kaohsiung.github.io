@@ -1,0 +1,35 @@
+{
+  "event_id": "23",
+  "en_abbr": "pyladieskh202711",
+  "title": "Python 入門工作坊",
+  "datetimes": [
+    {
+      "timeslot": 1,
+      "datetime_start": "2027-11-20 09:00:00",
+      "datetime_end": "2027-11-20 18:00:00"
+    },
+    {
+      "timeslot": 2,
+      "datetime_start": "2027-11-21 09:00:00",
+      "datetime_end": "2027-11-21 16:30:00"
+    }
+  ],
+  "locations": [
+    "kaohsiung-ait-data-center"
+  ],
+  "speakers": [
+    {
+      "timeslot": 1,
+      "speaker": "Robin"
+    },
+    {
+      "timeslot": 2,
+      "speaker": "MarsW"
+    }
+  ],
+  "topic_id": "python-tutorial-workshop",
+  "target_audiences": [
+    "零經驗",
+    "初學者"
+  ]
+}

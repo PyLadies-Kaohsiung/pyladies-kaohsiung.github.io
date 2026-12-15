@@ -1,0 +1,27 @@
+{
+  "event_id": "20",
+  "en_abbr": "pyladieskh202707",
+  "title": "Databricks 工作坊",
+  "datetimes": [
+    {
+      "timeslot": 1,
+      "datetime_start": "2027-07-24 09:00:00",
+      "datetime_end": "2027-07-24 18:00:00"
+    }
+  ],
+  "locations": [
+    "kaohsiung-ait-data-center"
+  ],
+  "speakers": [
+    {
+      "timeslot": 1,
+      "speaker": "MarsW"
+    }
+  ],
+  "topic_id": "data-workshop",
+  "target_audiences": [
+    "初學者",
+    "進階者",
+    "有實務經驗者"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "event_id": "17",
+  "en_abbr": "pyladieskh202704",
+  "title": "Python 金融數據工作坊 - SQL + Flask",
+  "datetimes": [
+    {
+      "timeslot": 1,
+      "datetime_start": "2027-04-18 13:30:00",
+      "datetime_end": "2027-04-18 16:30:00"
+    }
+  ],
+  "locations": [
+    "kaohsiung-ait-data-center",
+    "online"
+  ],
+  "speakers": [],
+  "topic_id": "data-workshop",
+  "target_audiences": [
+    "初學者"
+  ]
+}

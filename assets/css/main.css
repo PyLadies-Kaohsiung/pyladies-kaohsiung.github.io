@@ -1227,6 +1227,18 @@ button.event-card-action:disabled {
   background: color-mix(in srgb, var(--accent-color), transparent 15%);
 }
 
+.event-more {
+  margin: 24px auto 0;
+}
+
+.event-more:not([hidden]) {
+  display: flex;
+}
+
+.event-more[hidden] {
+  display: none;
+}
+
 .event-empty {
   text-align: center;
   padding: 32px 0;
