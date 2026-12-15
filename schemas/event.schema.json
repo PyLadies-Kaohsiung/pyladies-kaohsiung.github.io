@@ -110,6 +110,11 @@
         "type": "string",
         "enum": ["零經驗", "初學者", "進階者", "有實務經驗者"]
       }
+    },
+    "cover": {
+      "type": "string",
+      "pattern": "^/assets/img/events/[A-Za-z0-9_-]+\\.(jpg|png|webp)$",
+      "description": "Promo image (1200x630), shown on the event page and used as its link preview. The file must exist."
     }
   }
 }

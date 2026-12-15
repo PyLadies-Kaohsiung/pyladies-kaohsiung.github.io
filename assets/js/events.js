@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  const EVENT_HASH_PREFIX = "#event-";
   const CONNECTION_HASH_PREFIX = "#connection-";
 
   // Homepage filter groups; topics carry one of these as topic.category.
@@ -89,8 +88,8 @@
     bindDelegatedEvents();
     injectEventJsonLd(events);
 
-    // Landed on a shared #event-N link — open that event straight away.
-    syncDialogToHash();
+    // Landed on a shared #connection-{slug} link, or an old #event-N one.
+    syncToHash();
   }
 
   function injectEventJsonLd(events) {
@@ -217,28 +216,8 @@
     return (it.data.topic && it.data.topic.category) || "";
   }
 
-  // The value carried by data-event-detail and the share hash.
-  function itemKey(it) {
-    return it.kind === "event"
-      ? String(it.data.event_id)
-      : "connection-" + it.data.slug;
-  }
-
-  function itemHash(it) {
-    return it.kind === "event"
-      ? EVENT_HASH_PREFIX + it.data.event_id
-      : CONNECTION_HASH_PREFIX + it.data.slug;
-  }
-
-  function findItem(key) {
-    key = String(key);
-    if (key.startsWith("connection-")) {
-      const slug = key.slice("connection-".length);
-      const c = allConnections.find((x) => x.slug === slug);
-      return c ? { kind: "connection", data: c } : null;
-    }
-    const e = allEvents.find((x) => String(x.event_id) === key);
-    return e ? { kind: "event", data: e } : null;
+  function findConnection(slug) {
+    return allConnections.find((c) => c.slug === slug) || null;
   }
 
   function cardFor(it, isUpcoming) {
@@ -254,12 +233,11 @@
       isUpcoming && c.url
         ? [actionLink(c.url, "bi-box-arrow-up-right", "活動官網")]
         : [];
-    const key = "connection-" + c.slug;
     return `
       <li class="event-card event-card-list is-connection" data-year="${new Date(
         parseLocalDateTime(c.date_start)
       ).getFullYear()}"
-          data-event-detail="${escapeHtml(key)}"
+          data-connection="${escapeHtml(c.slug)}"
           tabindex="0" role="button"
           aria-label="查看「${escapeHtml(c.title)}」詳細資訊">
         <header class="event-card-header">
@@ -310,10 +288,7 @@
     );
 
     return `
-      <li class="event-card event-card-list" data-year="${eventYear(e)}"
-          data-event-detail="${escapeHtml(e.event_id)}"
-          tabindex="0" role="button"
-          aria-label="查看「${escapeHtml(e.title)}」詳細資訊">
+      <li class="event-card event-card-list is-link" data-year="${eventYear(e)}">
         <header class="event-card-header">
           <span class="event-card-id">#${escapeHtml(e.event_id)}</span>
           <span class="event-card-topic">${escapeHtml(
@@ -321,7 +296,9 @@
           )}</span>
           ${tags ? `<ul class="event-card-tags">${tags}</ul>` : ""}
         </header>
-        <h3 class="event-card-title">${escapeHtml(e.title)}</h3>
+        <h3 class="event-card-title"><a class="event-card-link" href="${escapeHtml(
+          eventPagePath(e)
+        )}">${escapeHtml(e.title)}</a></h3>
         <ul class="event-card-meta">
           <li><i class="bi bi-calendar-event"></i><span>${escapeHtml(
             dateStr
@@ -352,10 +329,7 @@
       .map((t) => `<li>${escapeHtml(t)}</li>`)
       .join("");
     return `
-      <li class="event-card event-card-list" data-year="${year}"
-          data-event-detail="${escapeHtml(e.event_id)}"
-          tabindex="0" role="button"
-          aria-label="查看「${escapeHtml(e.title)}」詳細資訊">
+      <li class="event-card event-card-list is-link" data-year="${year}">
         <header class="event-card-header">
           <span class="event-card-id">#${escapeHtml(e.event_id)}</span>
           <span class="event-card-topic">${escapeHtml(
@@ -363,7 +337,9 @@
           )}</span>
           ${tags ? `<ul class="event-card-tags">${tags}</ul>` : ""}
         </header>
-        <h3 class="event-card-title">${escapeHtml(e.title)}</h3>
+        <h3 class="event-card-title"><a class="event-card-link" href="${escapeHtml(
+          eventPagePath(e)
+        )}">${escapeHtml(e.title)}</a></h3>
         <ul class="event-card-meta">
           <li><i class="bi bi-calendar-event"></i><span>${escapeHtml(
             dateStr
@@ -503,17 +479,17 @@
     document.body.addEventListener("click", (ev) => {
       // "我要報名" is handled by assets/js/register-gate.js.
       if (ev.target.closest("[data-register-gate]")) return;
-      const trigger = ev.target.closest("[data-event-detail]");
+      const trigger = ev.target.closest("[data-connection]");
       if (trigger) {
         const inner = ev.target.closest("a, button");
         if (inner && inner !== trigger && trigger.contains(inner)) return;
         ev.preventDefault();
-        openDialog(trigger.dataset.eventDetail);
+        openDialog(trigger.dataset.connection);
         return;
       }
-      const shareBtn = ev.target.closest("[data-event-share]");
+      const shareBtn = ev.target.closest("[data-connection-share]");
       if (shareBtn) {
-        copyEventLink(shareBtn);
+        copyConnectionLink(shareBtn);
         return;
       }
       if (ev.target.closest("[data-event-dialog-close]")) {
@@ -536,36 +512,35 @@
     dialogEl.addEventListener("close", onDialogClosed);
 
     // Back/forward, and hand-edited hashes, drive the dialog too.
-    window.addEventListener("popstate", syncDialogToHash);
-    window.addEventListener("hashchange", syncDialogToHash);
+    window.addEventListener("popstate", syncToHash);
+    window.addEventListener("hashchange", syncToHash);
 
     document.body.addEventListener("keydown", (ev) => {
       if (ev.key !== "Enter" && ev.key !== " ") return;
       if (ev.target.closest("a, button")) return;
-      const trigger = ev.target.closest('[data-event-detail][role="button"]');
+      const trigger = ev.target.closest("[data-connection]");
       if (!trigger) return;
       ev.preventDefault();
-      openDialog(trigger.dataset.eventDetail);
+      openDialog(trigger.dataset.connection);
     });
   }
 
   // The event's own static page, built by scripts/render_pages.py.
-  // Cards deliberately stay in-page; this URL is what gets shared and indexed.
   function eventPagePath(e) {
     return "/events/" + e.en_abbr + "/";
   }
 
-  function openDialog(key, options) {
-    const it = findItem(key);
-    if (!it) return;
+  // Only community connections open in the dialog: they have no page of their own.
+  function openDialog(slug, options) {
+    const c = findConnection(slug);
+    if (!c) return;
     const pushHash = !options || options.pushHash !== false;
 
-    dialogBodyEl.innerHTML =
-      it.kind === "event" ? dialogContent(it.data) : connectionDialog(it.data);
-    dialogEl.dataset.eventId = itemKey(it);
+    dialogBodyEl.innerHTML = connectionDialog(c);
+    dialogEl.dataset.openSlug = slug;
 
     if (pushHash) {
-      const hash = itemHash(it);
+      const hash = CONNECTION_HASH_PREFIX + slug;
       if (window.location.hash !== hash) {
         history.pushState(null, "", hash);
       }
@@ -592,10 +567,10 @@
   }
 
   function onDialogClosed() {
-    delete dialogEl.dataset.eventId;
-    // Drop #event-N so the address bar matches what is on screen. replaceState
+    delete dialogEl.dataset.openSlug;
+    // Drop the hash so the address bar matches what is on screen. replaceState
     // (not pushState) keeps Back pointing at wherever the visitor came from.
-    if (eventIdFromHash()) {
+    if (connectionFromHash()) {
       history.replaceState(
         null,
         "",
@@ -604,20 +579,12 @@
     }
   }
 
-  // Share the event's own page, not the #event-N hash: only a real URL gets a
-  // proper preview card on Facebook / LINE / Threads. Community connections
-  // have no page of their own yet, so they share the homepage hash.
-  function eventLinkFor(key) {
-    const it = findItem(key);
-    if (!it) return window.location.href;
-    if (it.kind === "connection") {
-      return window.location.origin + window.location.pathname + itemHash(it);
-    }
-    return window.location.origin + eventPagePath(it.data);
-  }
-
-  function copyEventLink(btn) {
-    const url = eventLinkFor(btn.dataset.eventShare);
+  function copyConnectionLink(btn) {
+    const url =
+      window.location.origin +
+      window.location.pathname +
+      CONNECTION_HASH_PREFIX +
+      btn.dataset.connectionShare;
     writeToClipboard(url).then((ok) => {
       const original = btn.innerHTML;
       btn.innerHTML = ok
@@ -660,42 +627,47 @@
     return ok;
   }
 
-  // Returns the item key (see itemKey) the hash points at, or null.
-  function eventIdFromHash() {
-    const hash = window.location.hash;
-    let m = /^#event-([1-9][0-9]*)$/.exec(hash);
-    if (m) return m[1];
-    m = /^#connection-([a-z0-9-]+)$/.exec(hash);
-    return m ? "connection-" + m[1] : null;
+  // Returns the connection slug the hash points at, or null.
+  function connectionFromHash() {
+    const m = /^#connection-([a-z0-9-]+)$/.exec(window.location.hash);
+    return m ? m[1] : null;
   }
 
   // Single source of truth: whatever the hash says, the dialog follows.
-  function syncDialogToHash() {
-    const eventId = eventIdFromHash();
-    if (!eventId) {
+  function syncToHash() {
+    // Old shared #event-N links now lead to the event's own page. replace()
+    // keeps Back from bouncing off the redirect.
+    const m = /^#event-([1-9][0-9]*)$/.exec(window.location.hash);
+    const linked = m && allEvents.find((e) => String(e.event_id) === m[1]);
+    if (linked) {
+      window.location.replace(eventPagePath(linked));
+      return;
+    }
+
+    const slug = connectionFromHash();
+    if (!slug) {
       if (dialogEl.open) closeDialog();
       return;
     }
-    // Mistyped or retired id: fall back to the plain page instead of leaving
+    // Mistyped or retired slug: fall back to the plain page instead of leaving
     // whatever was on screen behind an address that no longer describes it.
-    if (!findItem(eventId)) {
+    if (!findConnection(slug)) {
       if (dialogEl.open) closeDialog();
       else onDialogClosed();
       return;
     }
-    if (dialogEl.dataset.eventId === eventId) return;
-    revealEventCard(eventId);
-    openDialog(eventId, { pushHash: false });
+    if (dialogEl.dataset.openSlug === slug) return;
+    revealConnectionCard(slug);
+    openDialog(slug, { pushHash: false });
   }
 
-  // A shared link may point at an event the current filters hide, so widen
-  // them until its card is on the page, then bring it into view.
-  function revealEventCard(eventId) {
-    const it = findItem(eventId);
-    if (!it) return;
-
-    const isPast = pastItems.some((p) => itemKey(p) === itemKey(it));
-    if (isPast) {
+  // A shared link may point at a card the current filters hide, so widen
+  // them until it is on the page, then bring it into view.
+  function revealConnectionCard(slug) {
+    const it = pastItems.find(
+      (p) => p.kind === "connection" && p.data.slug === slug
+    );
+    if (it) {
       let needsRerender = false;
       if (currentSearch && !matchesSearch(it)) {
         currentSearch = "";
@@ -718,113 +690,9 @@
     }
 
     const card = document.querySelector(
-      '[data-event-detail="' + String(eventId).replace(/"/g, '\\"') + '"]'
+      '[data-connection="' + slug + '"]'
     );
     if (card) card.scrollIntoView({ block: "center" });
-  }
-
-  function dialogContent(e) {
-    const wd = ["日", "一", "二", "三", "四", "五", "六"];
-    const fmtDt = (s) => {
-      const d = parseLocalDateTime(s);
-      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(
-        d.getDate()
-      )} (週${wd[d.getDay()]}) ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    };
-    const datetimeItems = e.datetimes
-      .map((dt) => {
-        const start = fmtDt(dt.datetime_start);
-        const endParsed = parseLocalDateTime(dt.datetime_end);
-        const startParsed = parseLocalDateTime(dt.datetime_start);
-        const sameDay =
-          startParsed.getFullYear() === endParsed.getFullYear() &&
-          startParsed.getMonth() === endParsed.getMonth() &&
-          startParsed.getDate() === endParsed.getDate();
-        const endStr = sameDay
-          ? `${pad(endParsed.getHours())}:${pad(endParsed.getMinutes())}`
-          : fmtDt(dt.datetime_end);
-        return `<li>${escapeHtml(start)} – ${escapeHtml(endStr)}</li>`;
-      })
-      .join("");
-
-    const locationItems = e.locations
-      .map((l) => `<li>${escapeHtml(l.name)}</li>`)
-      .join("");
-
-    const speakerItems = uniqueSpeakers(e.speakers)
-      .map((s) => speakerBlock(s))
-      .join("");
-
-    const tags = e.target_audiences
-      .map((t) => `<li>${escapeHtml(t)}</li>`)
-      .join("");
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const isUpcoming = parseLocalDateTime(e.datetimes[0].datetime_start) >= today;
-    const actions = [];
-    if (isUpcoming) {
-      (e.register_links || []).forEach((url) => {
-        actions.push(
-          registerLink(url, e)
-        );
-      });
-    }
-    (e.recap_links || []).forEach((rl) => {
-      actions.push(actionLink(rl.url, recapIcon(rl.type), recapLabel(rl)));
-    });
-    actions.push(
-      `<button type="button" class="event-card-action" data-event-share="${escapeHtml(
-        e.event_id
-      )}"><i class="bi bi-link-45deg"></i>複製連結</button>`
-    );
-
-    return `
-      <header class="event-dialog-header">
-        <div class="event-dialog-meta">
-          <span class="event-card-id">#${escapeHtml(e.event_id)}</span>
-          <span class="event-card-topic">${escapeHtml(
-            e.topic.name
-          )}</span>
-        </div>
-        <h3 class="event-dialog-title" id="event-dialog-title">${escapeHtml(
-          e.title
-        )}</h3>
-      </header>
-
-      <dl class="event-dialog-info">
-        <dt><i class="bi bi-calendar-event"></i>時間</dt>
-        <dd><ul>${datetimeItems}</ul></dd>
-
-        <dt><i class="bi bi-geo-alt"></i>地點</dt>
-        <dd><ul>${locationItems}</ul></dd>
-
-        <dt><i class="bi bi-mic"></i>講者</dt>
-        <dd><ul class="event-dialog-speakers">${speakerItems}</ul></dd>
-
-        ${
-          e.topic.description
-            ? `<dt><i class="bi bi-bookmark"></i>主題</dt>
-               <dd>${escapeHtml(e.topic.description)}</dd>`
-            : ""
-        }
-
-        ${
-          tags
-            ? `<dt><i class="bi bi-people"></i>適合對象</dt>
-               <dd><ul class="event-card-tags">${tags}</ul></dd>`
-            : ""
-        }
-      </dl>
-
-      ${
-        actions.length
-          ? `<div class="event-card-actions event-dialog-actions">${actions.join(
-              ""
-            )}</div>`
-          : ""
-      }
-    `;
   }
 
   // How we took part (擺攤 / 講者 ...): outlined with an icon so it never
@@ -893,8 +761,8 @@
       actions.push(actionLink(rl.url, recapIcon(rl.type), recapLabel(rl)));
     });
     actions.push(
-      `<button type="button" class="event-card-action" data-event-share="${escapeHtml(
-        "connection-" + c.slug
+      `<button type="button" class="event-card-action" data-connection-share="${escapeHtml(
+        c.slug
       )}"><i class="bi bi-link-45deg"></i>複製連結</button>`
     );
 

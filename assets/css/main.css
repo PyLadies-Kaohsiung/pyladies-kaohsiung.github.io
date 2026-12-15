@@ -96,7 +96,8 @@ section {
 
 .section-warm .support-cta,
 .milestone-cta .support-cta,
-.section-warm .event-card-action.is-primary {
+.section-warm .event-card-action.is-primary,
+.event-page .event-card-action.is-primary {
   color: var(--contrast-color);
   background: linear-gradient(135deg, var(--warm-color), var(--warm-color-dark));
   border-color: var(--warm-color);
@@ -105,7 +106,8 @@ section {
 
 .section-warm .support-cta:hover,
 .milestone-cta .support-cta:hover,
-.section-warm .event-card-action.is-primary:hover {
+.section-warm .event-card-action.is-primary:hover,
+.event-page .event-card-action.is-primary:hover {
   color: var(--contrast-color);
   background: linear-gradient(135deg, color-mix(in srgb, var(--warm-color), transparent 12%), color-mix(in srgb, var(--warm-color-dark), transparent 12%));
 }
@@ -1319,22 +1321,49 @@ button.event-card-action:disabled {
   box-shadow: none;
 }
 
-.event-card-list[role="button"] {
+.event-card-list:is([role="button"], .is-link) {
   cursor: pointer;
   padding-right: 52px;
 }
 
-.event-card-list[role="button"]:hover {
+.event-card-list:is([role="button"], .is-link):hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
   border-color: color-mix(in srgb, var(--accent-color), transparent 65%);
 }
 
-.event-card-list[role="button"]:active {
+.event-card-list:is([role="button"], .is-link):active {
   transform: translateY(0);
   background: color-mix(in srgb, var(--accent-color), transparent 96%);
 }
 
+/* The event title's link covers the whole card; buttons sit above it. */
+.event-card-link {
+  color: inherit;
+}
+
+.event-card-link:hover {
+  color: inherit;
+}
+
+.event-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.event-card-list.is-link .event-card-actions {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+}
+
+.event-card-link:focus-visible {
+  outline: none;
+}
+
+.event-card-list.is-link:has(.event-card-link:focus-visible),
 .event-card-list:focus-visible {
   outline: 2px solid var(--accent-color);
   outline-offset: 2px;
@@ -1352,8 +1381,8 @@ button.event-card-action:disabled {
   transition: color 0.2s ease, right 0.2s ease;
 }
 
-.event-card-list[role="button"]:hover .event-card-list-arrow,
-.event-card-list[role="button"]:focus-visible .event-card-list-arrow {
+.event-card-list:is([role="button"], .is-link):hover .event-card-list-arrow,
+.event-card-list:is([role="button"], .is-link):focus-visible .event-card-list-arrow {
   color: var(--accent-color);
   right: 18px;
 }
@@ -1408,15 +1437,15 @@ button.event-card-action:disabled {
   .event-card-list {
     padding: 16px 18px;
   }
-  .event-card-list[role="button"] {
+  .event-card-list:is([role="button"], .is-link) {
     padding-right: 42px;
   }
   .event-card-list-arrow {
     right: 16px;
     font-size: 18px;
   }
-  .event-card-list[role="button"]:hover .event-card-list-arrow,
-  .event-card-list[role="button"]:focus-visible .event-card-list-arrow {
+  .event-card-list:is([role="button"], .is-link):hover .event-card-list-arrow,
+  .event-card-list:is([role="button"], .is-link):focus-visible .event-card-list-arrow {
     right: 12px;
   }
   .event-card-list .event-card-title {
@@ -1635,6 +1664,56 @@ button.event-card-action:disabled {
 
 .event-page-card .event-card-actions {
   margin-top: 20px;
+}
+
+/* The first one sits between the title and the details */
+.event-page-card .event-dialog-header + .event-page-register {
+  margin: 0 0 24px;
+}
+
+.event-page-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 24px;
+  border-radius: 12px;
+}
+
+.event-page-address {
+  display: block;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+/* Introduction rendered from data/events/{id}.md, then the speakers */
+.event-page-content {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.event-page-content h2 {
+  margin: 32px 0 16px;
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.event-page-content h3 {
+  margin: 28px 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.event-page-content h2 + h3 {
+  margin-top: 0;
+}
+
+.event-page-content > p,
+.event-page-content > ul:not(.event-dialog-speakers),
+.event-page-content > ol {
+  margin-bottom: 12px;
 }
 
 @media (max-width: 600px) {

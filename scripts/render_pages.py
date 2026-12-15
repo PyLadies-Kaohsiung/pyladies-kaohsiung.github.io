@@ -20,8 +20,13 @@ from __future__ import annotations
 import html
 from datetime import datetime
 
+from markdown_it import MarkdownIt
+
 SITE_URL = "https://kaohsiung.pyladies.com"
 SITE_NAME = "PyLadies Kaohsiung"
+# Event introductions (data/events/{id}.md). Raw HTML is escaped, not passed through.
+MARKDOWN = MarkdownIt("commonmark", {"html": False})
+
 OG_IMAGE = f"{SITE_URL}/assets/img/logo_horizontal.png"
 GA_MEASUREMENT_ID = "G-NBDVQK5QPE"
 
@@ -29,7 +34,7 @@ WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"]
 
 # Static pages and homepage sections, kept in the sitemap alongside generated event pages.
 # Bump when main.css / register-gate.js change so event pages skip stale caches.
-ASSET_VERSION = "20261113r"
+ASSET_VERSION = "20261215"
 
 STATIC_SITEMAP_ENTRIES = [
     ("/", "weekly", "1.0"),
@@ -175,6 +180,18 @@ def speaker_block(s: dict) -> str:
         </li>"""
 
 
+def cover_url(ev: dict) -> str:
+    return f"{SITE_URL}{ev['cover']}" if ev.get("cover") else OG_IMAGE
+
+
+def location_item(loc: dict) -> str:
+    address = loc.get("address")
+    address_html = (
+        f'<span class="event-page-address">{e(address)}</span>' if address else ""
+    )
+    return f"<li>{e(loc['name'])}{address_html}</li>"
+
+
 def event_json_ld(ev: dict) -> dict:
     slots = sorted(ev["datetimes"], key=lambda d: d["datetime_start"])
     start = iso_local(slots[0]["datetime_start"])
@@ -225,7 +242,7 @@ def event_json_ld(ev: dict) -> dict:
             "url": f"{SITE_URL}/",
         },
         "url": event_url(ev),
-        "image": OG_IMAGE,
+        "image": cover_url(ev),
     }
 
     performers = [
@@ -273,7 +290,7 @@ def breadcrumb_json_ld(ev: dict) -> dict:
     }
 
 
-def render_event_page(ev: dict) -> str:
+def render_event_page(ev: dict, content: str = "") -> str:
     import json
 
     url = event_url(ev)
@@ -285,9 +302,24 @@ def render_event_page(ev: dict) -> str:
         f"<li>{e(fmt_slot(slot))}</li>"
         for slot in sorted(ev["datetimes"], key=lambda d: d["timeslot"])
     )
-    location_items = "".join(f"<li>{e(l['name'])}</li>" for l in ev["locations"])
-    speaker_items = "\n".join(
-        speaker_block(s) for s in unique_speakers(ev["speakers"])
+    location_items = "".join(location_item(l) for l in ev["locations"])
+    speakers = unique_speakers(ev["speakers"])
+    speaker_names = "".join(f"<li>{e(s['info']['name'])}</li>" for s in speakers)
+    speaker_items = "\n".join(speaker_block(s) for s in speakers)
+    content_html = (
+        f"""        <div class="event-page-content">
+{MARKDOWN.render(content)}        </div>
+"""
+        if content
+        else ""
+    )
+    image = cover_url(ev)
+    image_alt = title if ev.get("cover") else f"{SITE_NAME} Logo"
+    cover_html = (
+        f"""        <img class="event-page-cover" src="{e(ev['cover'])}" alt="{e(title)}">
+"""
+        if ev.get("cover")
+        else ""
     )
     tag_items = "".join(f"<li>{e(t)}</li>" for t in ev["target_audiences"])
 
@@ -321,13 +353,6 @@ def render_event_page(ev: dict) -> str:
     )
 
     topic = ev.get("topic") or {}
-    topic_row = (
-        f"""        <dt><i class="bi bi-bookmark"></i>主題</dt>
-        <dd>{e(topic.get('description'))}</dd>
-"""
-        if topic.get("description")
-        else ""
-    )
 
     jsonld = json.dumps(
         [event_json_ld(ev), breadcrumb_json_ld(ev)], ensure_ascii=False, indent=2
@@ -359,14 +384,14 @@ def render_event_page(ev: dict) -> str:
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(description)}">
   <meta property="og:url" content="{e(url)}">
-  <meta property="og:image" content="{OG_IMAGE}">
-  <meta property="og:image:alt" content="{SITE_NAME} Logo">
+  <meta property="og:image" content="{e(image)}">
+  <meta property="og:image:alt" content="{e(image_alt)}">
   <meta property="og:locale" content="zh_TW">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{e(title)}">
   <meta name="twitter:description" content="{e(description)}">
-  <meta name="twitter:image" content="{OG_IMAGE}">
+  <meta name="twitter:image" content="{e(image)}">
 
   <link rel="icon" href="/assets/img/favicon.png">
 
@@ -394,13 +419,15 @@ def render_event_page(ev: dict) -> str:
       <a class="event-page-back" href="/#upcoming"><i class="bi bi-arrow-left"></i>回活動列表</a>
 
       <article class="event-page-card">
-        <header class="event-dialog-header">
+{cover_html}        <header class="event-dialog-header">
           <div class="event-dialog-meta">
             <span class="event-card-id">#{e(ev['event_id'])}</span>
             <span class="event-card-topic">{e(topic.get('name'))}</span>
           </div>
           <h1 class="event-dialog-title">{e(title)}</h1>
         </header>
+
+        {register_html}
 
         <dl class="event-dialog-info">
           <dt><i class="bi bi-calendar-event"></i>時間</dt>
@@ -410,17 +437,22 @@ def render_event_page(ev: dict) -> str:
           <dd><ul>{location_items}</ul></dd>
 
           <dt><i class="bi bi-mic"></i>講者</dt>
-          <dd><ul class="event-dialog-speakers">
-{speaker_items}
-          </ul></dd>
+          <dd><ul>{speaker_names}</ul></dd>
 
-{topic_row}
           <dt><i class="bi bi-people"></i>適合對象</dt>
           <dd><ul class="event-card-tags">{tag_items}</ul></dd>
         </dl>
 
-        {register_html}
         {recap_html}
+
+{content_html}        <div class="event-page-content">
+          <h2>講者介紹</h2>
+          <ul class="event-dialog-speakers">
+{speaker_items}
+          </ul>
+        </div>
+
+        {register_html}
       </article>
     </div>
   </main>
@@ -442,11 +474,9 @@ def render_event_page(ev: dict) -> str:
   <script>
     // Show the registration links only while the event is still ahead.
     (function () {{
-      var el = document.querySelector(".event-page-register");
-      if (!el) return;
-      if (new Date(el.dataset.eventEnd).getTime() >= Date.now()) {{
-        el.hidden = false;
-      }}
+      document.querySelectorAll(".event-page-register").forEach(function (el) {{
+        el.hidden = new Date(el.dataset.eventEnd).getTime() < Date.now();
+      }});
     }})();
   </script>
 </body>
@@ -481,10 +511,14 @@ def render_sitemap(events: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def build_pages(events: list[dict]) -> dict[str, str]:
-    """Map repo-relative path -> file content for every generated page."""
+def build_pages(events: list[dict], contents: dict[str, str]) -> dict[str, str]:
+    """Map repo-relative path -> file content for every generated page.
+
+    `contents` maps event_id -> Markdown introduction, for events that have one.
+    """
     pages: dict[str, str] = {
-        event_page_relpath(ev): render_event_page(ev) for ev in events
+        event_page_relpath(ev): render_event_page(ev, contents.get(ev["event_id"], ""))
+        for ev in events
     }
     pages["sitemap.xml"] = render_sitemap(events)
     return pages

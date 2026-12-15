@@ -20,6 +20,8 @@ Layered validation:
         - speakers[].speaker refers to a known speaker file
         - recap_links[].speaker refers to a known speaker
         - speakers[].timeslot exists in datetimes[]
+        - cover points at an existing file
+        - every data/events/*.md has a matching event JSON
         - community connections: slug matches filename, talks[].speaker
           refers to a known speaker, date_end is not before date_start
 
@@ -228,6 +230,9 @@ def main() -> int:
                     f"entry in datetimes[]",
                 )
 
+        if "cover" in doc and not (ROOT / doc["cover"].lstrip("/")).is_file():
+            errors.add(where, f"cover '{doc['cover']}' does not exist")
+
         events.append(doc)
 
     # Load + validate community connections (events hosted by others)
@@ -249,6 +254,13 @@ def main() -> int:
                 )
         connections.append(doc)
 
+    # Optional page introduction, one Markdown file next to the event's JSON.
+    contents: dict[str, str] = {}
+    for path in sorted(EVENTS_DIR.glob("*.md")):
+        if not path.with_suffix(".json").is_file():
+            errors.add(f"events/{path.name}", f"no matching {path.stem}.json")
+        contents[path.stem] = path.read_text(encoding="utf-8")
+
     errors.raise_if_any()
 
     # Build denormalized output
@@ -257,7 +269,10 @@ def main() -> int:
 
     # Static pages are rendered from the enriched events, so a page can never
     # drift from data/events.json.
-    pages = {ROOT / rel: text for rel, text in build_pages(aggregates[OUT_EVENTS]).items()}
+    pages = {
+        ROOT / rel: text
+        for rel, text in build_pages(aggregates[OUT_EVENTS], contents).items()
+    }
 
     # Shared copy (e.g. the intro) is written into hand-written pages too.
     copy_pages, copy_errors = build_site_copy()
@@ -348,6 +363,7 @@ def build_aggregates(events, speakers, topics, locations):
                 ),
                 "topic": topics_by_id[ev["topic_id"]],
                 "target_audiences": ev["target_audiences"],
+                **({"cover": ev["cover"]} if "cover" in ev else {}),
             }
         )
     # Newest first by earliest datetime_start.
