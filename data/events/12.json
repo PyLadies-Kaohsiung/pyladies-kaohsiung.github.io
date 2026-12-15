@@ -36,5 +36,6 @@
     { "type": "slides", "url": "https://python-tutorial-workshop.github.io/#curriculum", "label": "工作坊講義" }
   ],
   "topic_id": "python-tutorial-workshop",
-  "target_audiences": ["零經驗", "初學者"]
+  "target_audiences": ["零經驗", "初學者"],
+  "cover": "/assets/img/events/pyladieskh202611.jpg"
 }

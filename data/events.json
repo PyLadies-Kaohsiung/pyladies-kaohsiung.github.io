@@ -69,7 +69,8 @@
       "初學者",
       "進階者",
       "有實務經驗者"
-    ]
+    ],
+    "cover": "/assets/img/events/pyladieskh202612.jpg"
   },
   {
     "event_id": "12",
@@ -172,7 +173,8 @@
     "target_audiences": [
       "零經驗",
       "初學者"
-    ]
+    ],
+    "cover": "/assets/img/events/pyladieskh202611.jpg"
   },
   {
     "event_id": "11",

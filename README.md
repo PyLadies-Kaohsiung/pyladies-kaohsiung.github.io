@@ -33,6 +33,7 @@ PAGE=events.html ./scripts/serve.sh     # 預先開特定頁
 ```
 data/
 ├── events/{1,2,3,...}.json   一場活動一檔，檔名 = event_id（流水號）
+├── events/{1,2,3,...}.md     活動介紹（選填），顯示在活動頁
 ├── community-connections/{slug}.json
 │                              社群交流（其他社群的活動：擺攤、講者等），不編號，檔名 = slug
 ├── speakers/{handle}.json     一位講者一檔，檔名 = speaker handle（限英數、- 和 _）
@@ -60,9 +61,9 @@ scripts/
 Facebook / LINE 時能跑出正確預覽卡片的關鍵（首頁的 `#event-{id}` 錨點做不到，因為 `#`
 後面的內容不會送到伺服器）。
 
-首頁的活動卡片維持原本「點了在同一頁開彈窗」的行為，不會跳頁；彈窗裡的「複製連結」
-複製的才是上面這個靜態頁網址。搜尋引擎則透過 `sitemap.xml`（`robots.txt` 有指向）
-收錄這些頁面。
+首頁的活動卡片直接連到這個頁面；以前分享出去的 `#event-{id}` 連結也會自動轉過來。
+只有社群交流沒有自己的頁面，仍在首頁開彈窗。搜尋引擎則透過 `sitemap.xml`
+（`robots.txt` 有指向）收錄這些頁面。
 
 `en_abbr` 就是網址，所以**改 `en_abbr` 等同換網址**，舊連結會失效。改名後跑一次 build，
 舊資料夾會自動被刪掉。
@@ -73,13 +74,18 @@ Facebook / LINE 時能跑出正確預覽卡片的關鍵（首頁的 `#event-{id}
 2. 必填欄位：`event_id`（= 檔名）、`en_abbr`、`title`、`datetimes`、`locations`、`speakers`、`topic_id`、`target_audiences`
 3. `topic_id` 必須在 `data/topics.json` 內；`locations[]` 必須在 `data/locations.json` 內
 4. 若用到新講者，先在 `data/speakers/` 加講者檔
-5. 跑 build：
+5. 選填，讓活動頁有完整介紹（各類活動都一樣）：
+   - 宣傳圖：1200×630，放在 `assets/img/events/`，路徑填進 JSON 的 `cover`；同時是分享連結的預覽圖
+   - 活動介紹：在 JSON 旁邊放同編號的 Markdown（如 `4.md`），章節自由安排，大章節用 `##`、小節用 `###`。
+     分享會範例見 `data/events/13.md`，工作坊範例見 `data/events/12.md`。
+     時間、地點、講者介紹頁面會自動帶，不用寫；報名規則與注意事項留在 KKTIX
+6. 跑 build：
 
 ```bash
 uv run scripts/build.py
 ```
 
-6. `git add data/ && git commit`（pre-commit hook 會再驗一次）
+7. `git add data/ assets/img/events/ && git commit`（pre-commit hook 會再驗一次）
 
 ### 修改主題或地點
 
