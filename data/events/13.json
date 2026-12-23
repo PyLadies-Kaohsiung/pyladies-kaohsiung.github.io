@@ -27,6 +27,10 @@
   "register_links": [
     "https://pyladies-kaohsiung.kktix.cc/events/pyladieskh202612"
   ],
+  "recap_links": [
+    { "type": "slides", "label": "講者分享內容-庭羽", "url": "https://kaohsiung.pyladies.com/data/slides/pyladieskh202612-Amice.pdf" },
+    { "type": "slides", "label": "講者分享內容-Mars", "url": "https://kaohsiung.pyladies.com/data/slides/pyladieskh202612-MarsW.pdf" }
+  ],
   "topic_id": "tech",
   "target_audiences": [
     "初學者",

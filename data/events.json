@@ -330,7 +330,9 @@
         }
       }
     ],
-    "register_links": [],
+    "register_links": [
+      "https://pyladies-kaohsiung.kktix.cc/events/pyladieskh202701"
+    ],
     "recap_links": [],
     "topic": {
       "id": "career",
@@ -340,7 +342,8 @@
     },
     "target_audiences": [
       "有實務經驗者"
-    ]
+    ],
+    "cover": "/assets/img/events/pyladieskh202701.jpg"
   },
   {
     "event_id": "13",
@@ -402,7 +405,18 @@
     "register_links": [
       "https://pyladies-kaohsiung.kktix.cc/events/pyladieskh202612"
     ],
-    "recap_links": [],
+    "recap_links": [
+      {
+        "type": "slides",
+        "label": "講者分享內容-庭羽",
+        "url": "https://kaohsiung.pyladies.com/data/slides/pyladieskh202612-Amice.pdf"
+      },
+      {
+        "type": "slides",
+        "label": "講者分享內容-Mars",
+        "url": "https://kaohsiung.pyladies.com/data/slides/pyladieskh202612-MarsW.pdf"
+      }
+    ],
     "topic": {
       "id": "tech",
       "name": "技術經驗分享",
