@@ -28,6 +28,7 @@
     "https://pyladies-kaohsiung.kktix.cc/events/pyladieskh202612"
   ],
   "recap_links": [
+    { "type": "fb", "label": "活動回顧貼文", "url": "https://www.facebook.com/pyladies.kaohsiung/posts/pfbid02g7XyorEZnh4RHJ3J1bFqnvQPb3fcRMk2LxfHy3vHMFSNiLgvwQdvv4svckZdYS8Xl" },
     { "type": "slides", "label": "講者分享內容-庭羽", "url": "https://kaohsiung.pyladies.com/data/slides/pyladieskh202612-Amice.pdf" },
     { "type": "slides", "label": "講者分享內容-Mars", "url": "https://kaohsiung.pyladies.com/data/slides/pyladieskh202612-MarsW.pdf" }
   ],

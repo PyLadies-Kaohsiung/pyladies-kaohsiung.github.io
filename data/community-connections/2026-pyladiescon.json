@@ -1,0 +1,14 @@
+{
+  "slug": "2026-pyladiescon",
+  "title": "PyLadiesCon 2026",
+  "organizer": "PyLadies",
+  "date_start": "2026-12-06",
+  "date_end": "2026-12-08",
+  "city": "線上",
+  "url": "https://2026.conference.pyladies.com/en/session/pyladies-kaohsiung-building-a-local-python-community-in-southern-taiwan/",
+  "roles": ["partner"],
+  "recap_links": [
+    { "type": "fb", "label": "活動回顧貼文", "url": "https://www.facebook.com/pyladies.kaohsiung/posts/pfbid0dVdBoAJDrgLXrv6w4zrtXgUnEngUqKeVrgDhwyR5dzqc8Z5d84hqRw9TcFzV6vKul" },
+    { "type": "video", "label": "一週年回顧影片", "url": "https://youtu.be/ncKmOkBChOA" }
+  ]
+}

@@ -11,5 +11,8 @@
       "title": "Beyond the Chatroom: How PyLadies Kaohsiung Built a Discord Bot for Community Operations",
       "speaker": "MarsW"
     }
+  ],
+  "recap_links": [
+    { "type": "fb", "label": "活動回顧貼文", "url": "https://www.facebook.com/pyladies.kaohsiung/posts/pfbid02wXrdbVkzCrbQ2P9oi5oJWCEC9NvXFkkVBetB3Xahj2Uif4aX94LiHKz9vWFNBntCl" }
   ]
 }

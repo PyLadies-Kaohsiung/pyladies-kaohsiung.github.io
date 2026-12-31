@@ -33,7 +33,9 @@
   ],
   "register_links": ["https://pyladies-kaohsiung.kktix.cc/events/pyladieskh202611"],
   "recap_links": [
-    { "type": "slides", "url": "https://python-tutorial-workshop.github.io/#curriculum", "label": "工作坊講義" }
+    { "type": "fb", "url": "https://www.facebook.com/pyladies.kaohsiung/posts/pfbid0Afi4QzEDDMxkvGjbFg5UBZjAkPP3XTn2k61HuGBuz9suA4Lxww6NExowBn2mjxrRl", "label": "活動回顧貼文" },
+    { "type": "slides", "url": "https://python-tutorial-workshop.github.io/#curriculum", "label": "工作坊講義" },
+    { "type": "other", "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530618375073583104/", "label": "參與者心得" }
   ],
   "topic_id": "python-tutorial-workshop",
   "target_audiences": ["零經驗", "初學者"],

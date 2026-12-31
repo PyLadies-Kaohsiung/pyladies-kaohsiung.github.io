@@ -7,5 +7,8 @@
   "url": "https://gdgkh.cc/2026/",
   "roles": [
     "booth"
+  ],
+  "recap_links": [
+    { "type": "fb", "label": "活動回顧貼文", "url": "https://www.facebook.com/pyladies.kaohsiung/posts/pfbid0b1FPjEYAYxZMg9ZFaUDkMspBRszK17t6UDCMz3YCkBRVybdEJM5JMyHpT9SmeBR5l" }
   ]
 }
