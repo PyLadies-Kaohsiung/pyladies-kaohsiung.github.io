@@ -63,6 +63,7 @@ EVENTS_DIR = DATA / "events"
 SPEAKERS_DIR = DATA / "speakers"
 TOPICS_FILE = DATA / "topics.json"
 LOCATIONS_FILE = DATA / "locations.json"
+DONORS_FILE = DATA / "donors.json"
 CONNECTIONS_DIR = DATA / "community-connections"
 
 OUT_EVENTS = DATA / "events.json"
@@ -132,6 +133,7 @@ def main() -> int:
     topic_v = load_schema("topic.schema.json")
     location_v = load_schema("location.schema.json")
     connection_v = load_schema("community-connection.schema.json")
+    donors_v = load_schema("donors.schema.json")
 
     # Load + validate master tables
     topics = load_json(TOPICS_FILE)
@@ -141,6 +143,9 @@ def main() -> int:
     locations = load_json(LOCATIONS_FILE)
     validate_with_schema(errors, "locations.json", location_v, locations)
     location_ids = {l["id"] for l in locations if isinstance(l, dict) and "id" in l}
+
+    # Donor lists are read by the front-end as is; only check them here.
+    validate_with_schema(errors, "donors.json", donors_v, load_json(DONORS_FILE))
 
     # Load + validate speakers
     speakers: dict[str, dict] = {}
