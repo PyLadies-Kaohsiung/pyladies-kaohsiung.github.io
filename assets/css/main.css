@@ -3676,6 +3676,28 @@ button.event-card-action:disabled {
   transition: transform 0.2s;
 }
 
+/* Page title with a one-line lead (support page). */
+.page-intro {
+  padding-top: 64px;
+  text-align: center;
+}
+
+.page-intro h1 {
+  margin: 0 0 12px;
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.page-intro p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.page-intro + section {
+  padding-top: 56px;
+}
+
 /* ===================================================================
    Open ledger page
    =================================================================== */
