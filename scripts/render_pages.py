@@ -41,6 +41,7 @@ STATIC_SITEMAP_ENTRIES = [
     ("/about/", "monthly", "0.8"),
     ("/projects/", "monthly", "0.7"),
     ("/support/", "monthly", "0.7"),
+    ("/ledger/", "monthly", "0.6"),
     ("/volunteer/", "monthly", "0.8"),
     ("/recap/2026/", "yearly", "0.7"),
 ]

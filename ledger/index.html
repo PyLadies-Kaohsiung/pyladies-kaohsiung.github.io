@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NBDVQK5QPE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NBDVQK5QPE');
+  </script>
+
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>開放帳本｜PyLadies Kaohsiung 高雄</title>
+  <meta name="description" content="PyLadies Kaohsiung 的收入與社群支出明細。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://kaohsiung.pyladies.com/ledger/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PyLadies Kaohsiung">
+  <meta property="og:title" content="開放帳本｜PyLadies Kaohsiung 高雄">
+  <meta property="og:description" content="PyLadies Kaohsiung 的收入與社群支出明細。">
+  <meta property="og:url" content="https://kaohsiung.pyladies.com/ledger/">
+  <meta property="og:image" content="https://kaohsiung.pyladies.com/assets/img/logo_horizontal.png">
+  <meta property="og:image:alt" content="PyLadies Kaohsiung Logo">
+  <meta property="og:locale" content="zh_TW">
+
+  <link rel="icon" href="../assets/img/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Nunito:wght@300;400;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <link href="../assets/css/main.css?v=20261231" rel="stylesheet">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-header-brand" href="../" aria-label="回到 PyLadies Kaohsiung 首頁">
+        <img src="../assets/img/logo_horizontal.png" alt="PyLadies Kaohsiung 高雄">
+      </a>
+      <nav class="site-header-nav" id="site-header-nav" aria-label="主選單">
+        <a href="../about/"><span class="nav-en">Who we are</span><span class="nav-zh">關於我們</span></a>
+        <a href="../#upcoming"><span class="nav-en">We Share</span><span class="nav-zh">活動</span></a>
+        <a href="../projects/"><span class="nav-en">We Build</span><span class="nav-zh">社群作品</span></a>
+        <a href="../support/" class="is-active"><span class="nav-en">Support Us</span><span class="nav-zh">支持我們</span></a>
+      </nav>
+      <a href="https://discord.gg/8Xp9vJh4Bb" class="site-header-cta" target="_blank" rel="noopener"><i class="bi bi-people-fill"></i>加入社群</a>
+      <button type="button" class="site-header-toggle" aria-controls="site-header-nav" aria-expanded="false" aria-label="開啟選單"><i class="bi bi-list"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="visually-hidden">開放帳本</h1>
+
+    <section id="ledger">
+      <div class="container block-heading">
+        <h2>Open Ledger</h2>
+        <p>開放帳本</p>
+      </div>
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="ledger-intro">
+              <p>本帳本記錄 PyLadies Kaohsiung 的收支。收入主要來自透過<a href="https://ocf.tw/" target="_blank" rel="noopener">財團法人開放文化基金會（OCF）</a>的捐款及專案，支出主要用於社群識別物的設計與印製、年度交流聚會等。</p>
+              <p>PyLadies Kaohsiung 由 OCF 擔任法人代表，支援金流、財務與行政業務。所有捐款回撥金額 10% 支持 OCF 行政基金，所有發票回撥金額 12% 支持 OCF 行政基金。</p>
+            </div>
+
+            <p id="ledger-loading" class="ledger-status" role="status">總額計算中…</p>
+            <p id="ledger-error" class="ledger-status" role="alert" hidden>總額暫時無法載入，請直接查看下方明細。</p>
+            <dl id="ledger-summary" class="ledger-summary" hidden></dl>
+          </div>
+        </div>
+
+        <iframe class="ledger-sheet" title="開放帳本收支明細（Google 試算表）" loading="lazy" src="https://docs.google.com/spreadsheets/d/1EIAUjKXnCeeiUbvSuC4kOfDns0iy_OaoqvclmvaJ0m0/preview?gid=0&amp;rm=minimal"></iframe>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="ledger-links">
+              <a href="https://docs.google.com/spreadsheets/d/1EIAUjKXnCeeiUbvSuC4kOfDns0iy_OaoqvclmvaJ0m0/edit?usp=sharing" target="_blank" rel="noopener" class="support-cta is-secondary"><i class="bi bi-table"></i>查看試算表</a>
+            </div>
+
+            <div class="ledger-notes">
+              <h3>關於這份帳本</h3>
+              <ul>
+                <li>透過 OCF 捐款給我們的款項，可在每月的 <a href="https://blog.ocf.tw/search/label/%E6%8D%90%E6%AC%BE%E5%BE%B5%E4%BF%A1" target="_blank" rel="noopener">OCF 捐款徵信</a>查詢。</li>
+                <li>金流手續費依付款方式而異，以實際扣款金額記錄。</li>
+                <li>社群支出由志工先行代墊，再附單據向 OCF 請款。同一次請款的多張單據可能合併為一筆撥款，日期以撥款日為準。</li>
+                <li>金額單位為新臺幣元，自 2026 年 5 月起累計。僅列已入帳及已撥款項目，不含未請款的支出與實物捐贈。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="section-warm">
+      <div class="container block-heading">
+        <h2>Donate</h2>
+        <p>捐款支持</p>
+      </div>
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="support-card">
+              <!-- site-copy:support-mission -->
+              <p>PyLadies Kaohsiung 不以營利為目的，<br>希望所有活動都能免費開放參與，降低女性踏入技術領域的門檻。</p>
+              <!-- /site-copy:support-mission -->
+              <!-- site-copy:support-cost -->
+              <p>為了讓資源真正流向社群本身，我們將營運開銷壓到趨近於零：<br>場地由在地夥伴長期支持、講師自願分享經驗、官網與 Discord Bot 也都運行在免費方案上。</p>
+              <!-- /site-copy:support-cost -->
+              <p>若你認同我們的理念，歡迎捐款支持。<br>我們也準備了回饋方案，邀請你成為這段旅程的一份子。</p>
+              <a href="https://ocf.neticrm.tw/civicrm/contribute/transact?reset=1&amp;id=93" target="_blank" rel="noopener" class="support-cta">
+                <i class="bi bi-heart-fill"></i>前往捐款支持
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-bottom text-center mt-4">
+      <div class="social-links">
+        <a href="https://www.facebook.com/pyladies.kaohsiung" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="https://www.instagram.com/pyladies.kaohsiung/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="https://www.threads.com/@pyladies.kaohsiung" target="_blank" rel="noopener" aria-label="Threads"><i class="bi bi-threads"></i></a>
+        <a href="https://www.linkedin.com/company/pyladies-kaohsiung" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a href="mailto:kaohsiung@pyladies.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+      </div>
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">PyLadies Kaohsiung</strong> <span>All Rights Reserved</span></p>
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center" aria-label="回到頂端"><i class="bi bi-arrow-up-short"></i></a>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="../assets/js/main.js?v=20261112b"></script>
+  <script src="../assets/js/ledger.js?v=20261231"></script>
+</body>
+
+</html>
