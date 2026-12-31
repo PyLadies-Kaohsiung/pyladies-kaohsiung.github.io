@@ -1,5 +1,29 @@
 [
   {
+    "slug": "2026-pyladiescon",
+    "title": "PyLadiesCon 2026",
+    "organizer": "PyLadies",
+    "date_start": "2026-12-06",
+    "date_end": "2026-12-08",
+    "city": "線上",
+    "url": "https://2026.conference.pyladies.com/en/session/pyladies-kaohsiung-building-a-local-python-community-in-southern-taiwan/",
+    "roles": [
+      "partner"
+    ],
+    "recap_links": [
+      {
+        "type": "fb",
+        "label": "活動回顧貼文",
+        "url": "https://www.facebook.com/pyladies.kaohsiung/posts/pfbid0dVdBoAJDrgLXrv6w4zrtXgUnEngUqKeVrgDhwyR5dzqc8Z5d84hqRw9TcFzV6vKul"
+      },
+      {
+        "type": "video",
+        "label": "一週年回顧影片",
+        "url": "https://youtu.be/ncKmOkBChOA"
+      }
+    ]
+  },
+  {
     "slug": "2026-pyladies-asia-conference",
     "title": "PyLadies Asia Conference 2026",
     "organizer": "PyLadies Seoul",
@@ -23,6 +47,13 @@
           "photo": ""
         }
       }
+    ],
+    "recap_links": [
+      {
+        "type": "fb",
+        "label": "活動回顧貼文",
+        "url": "https://www.facebook.com/pyladies.kaohsiung/posts/pfbid02wXrdbVkzCrbQ2P9oi5oJWCEC9NvXFkkVBetB3Xahj2Uif4aX94LiHKz9vWFNBntCl"
+      }
     ]
   },
   {
@@ -34,6 +65,13 @@
     "url": "https://gdgkh.cc/2026/",
     "roles": [
       "booth"
+    ],
+    "recap_links": [
+      {
+        "type": "fb",
+        "label": "活動回顧貼文",
+        "url": "https://www.facebook.com/pyladies.kaohsiung/posts/pfbid0b1FPjEYAYxZMg9ZFaUDkMspBRszK17t6UDCMz3YCkBRVybdEJM5JMyHpT9SmeBR5l"
+      }
     ]
   },
   {
@@ -45,6 +83,13 @@
     "url": "https://mopcon.org/2026/",
     "roles": [
       "booth"
+    ],
+    "recap_links": [
+      {
+        "type": "fb",
+        "label": "活動回顧貼文",
+        "url": "https://www.facebook.com/pyladies.kaohsiung/posts/pfbid0SvX4jPDTzPwSDxwVJZPQU6yiDXotXTSnT6HcvLCXoeppou1hitHHRkfuWd8jEjrql"
+      }
     ]
   },
   {
@@ -110,6 +155,13 @@
         "lang": "en",
         "url": "https://www.linkedin.com/posts/we-were-delighted-to-have-pyladies-kaohsiung-ugcPost-7519061581222207489-Qkw0/"
       }
+    ],
+    "recap_links": [
+      {
+        "type": "fb",
+        "label": "活動回顧貼文",
+        "url": "https://www.facebook.com/pyladies.kaohsiung/posts/pfbid0gCLk7zLp4vxMu9iNhUbEmmgBJjhpRUEHPW2FtkM4Ro5HoiFgPp1NChwmZ9HG2RHkl"
+      }
     ]
   },
   {
@@ -121,6 +173,13 @@
     "url": "https://infosec-fiesta.vlab.tw/",
     "roles": [
       "booth"
+    ],
+    "recap_links": [
+      {
+        "type": "fb",
+        "label": "活動回顧貼文",
+        "url": "https://www.facebook.com/pyladies.kaohsiung/posts/pfbid0ZycviaTDfT97zik4sMiZJfg7iXcVRmqyMEZ6Lo8RSanSTvrWJBVBRqr3rLPBNf2El"
+      }
     ]
   },
   {

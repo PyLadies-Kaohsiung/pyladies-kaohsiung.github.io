@@ -93,6 +93,30 @@ uv run scripts/build.py
 
 ---
 
+## 捐款感謝名單（`data/donors.json`）
+
+```json
+[
+  {
+    "year": 2026,
+    "anonymous": 2,
+    "donors": [
+      { "name": "顯示名稱", "home_until": "2027-03-31" },
+      { "name": "另一位" }
+    ]
+  }
+]
+```
+
+- `donors`：當年所有同意公開的捐款人，不限金額，依捐款先後排列，顯示在支持我們頁。
+- `home_until`：首頁那一行顯示到哪一天（含當天，台灣時間），到期自動消失；不寫就只出現在年度名單。
+- `anonymous`：選擇匿名或尚未同意公開的人數。
+- 名單是空的時候，兩頁都不會顯示任何東西。
+- **repo 是公開的，刪掉的名字仍會留在 Git 紀錄**：只放本人同意的顯示名稱，不要放金額、Email。
+  多餘的欄位會被 `build.py` 擋下。
+
+---
+
 ## 共用文字（`data/site-copy.json`）
 
 好幾頁都會出現的同一段文字（例如社群介紹），只寫在 `data/site-copy.json` 一個地方，
@@ -106,6 +130,7 @@ uv run scripts/build.py
 
 - 每個 key 是一個段落陣列（可以寫 HTML 連結），輸出成 `<p>`；`class="..."` 可省略。
 - 目前 `intro` 用在首頁第一屏和關於我們的 Who We Are。
+- `support-mission`（不以營利為目的）和 `support-cost`（營運開銷）用在支持我們和開放帳本末尾。
 - 要改文字：改 JSON → `uv run scripts/build.py`。**不要直接改頁面**，`--check` 會失敗、
   下次 build 也會被蓋掉。
 - 年度回顧（`recap/2026/`）要跟年刊一致，刻意不用共用文字。

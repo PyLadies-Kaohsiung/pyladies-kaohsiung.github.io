@@ -407,6 +407,11 @@
     ],
     "recap_links": [
       {
+        "type": "fb",
+        "label": "活動回顧貼文",
+        "url": "https://www.facebook.com/pyladies.kaohsiung/posts/pfbid02g7XyorEZnh4RHJ3J1bFqnvQPb3fcRMk2LxfHy3vHMFSNiLgvwQdvv4svckZdYS8Xl"
+      },
+      {
         "type": "slides",
         "label": "講者分享內容-庭羽",
         "url": "https://kaohsiung.pyladies.com/data/slides/pyladieskh202612-Amice.pdf"
@@ -515,6 +520,16 @@
       "https://pyladies-kaohsiung.kktix.cc/events/pyladieskh202611"
     ],
     "recap_links": [
+      {
+        "type": "fb",
+        "url": "https://www.facebook.com/pyladies.kaohsiung/posts/pfbid0Afi4QzEDDMxkvGjbFg5UBZjAkPP3XTn2k61HuGBuz9suA4Lxww6NExowBn2mjxrRl",
+        "label": "活動回顧貼文"
+      },
+      {
+        "type": "other",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530618375073583104/",
+        "label": "參與者心得"
+      },
       {
         "type": "slides",
         "url": "https://python-tutorial-workshop.github.io/#curriculum",

@@ -7,5 +7,8 @@
   "url": "https://infosec-fiesta.vlab.tw/",
   "roles": [
     "booth"
+  ],
+  "recap_links": [
+    { "type": "fb", "label": "活動回顧貼文", "url": "https://www.facebook.com/pyladies.kaohsiung/posts/pfbid0ZycviaTDfT97zik4sMiZJfg7iXcVRmqyMEZ6Lo8RSanSTvrWJBVBRqr3rLPBNf2El" }
   ]
 }

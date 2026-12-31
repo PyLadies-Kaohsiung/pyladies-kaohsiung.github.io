@@ -2,5 +2,11 @@
   "intro": [
     "PyLadies Kaohsiung 是 <a href=\"https://pyladies.com/locations/\" target=\"_blank\" rel=\"noopener\">PyLadies 國際組織</a>的一員，以高雄為基地的女性技術社群，致力於打造讓女性能安心、自信地學習、交流與成長的環境。透過舉辦 Python 工作坊、技術與職涯經驗分享，幫助大家提升技術、拓展人脈與視野，成為科技領域中的貢獻者。",
     "我們也積極與<a href=\"https://community-card.org/\" target=\"_blank\" rel=\"noopener\">高雄在地技術社群</a>交流合作，串聯社群資源、創造更多交流與學習的機會，為高雄的技術生態注入更多活力。"
+  ],
+  "support-mission": [
+    "PyLadies Kaohsiung 不以營利為目的，<br>希望所有活動都能免費開放參與，降低女性踏入技術領域的門檻。"
+  ],
+  "support-cost": [
+    "為了讓資源真正流向社群本身，我們將營運開銷壓到趨近於零：<br>場地由在地夥伴長期支持、講師自願分享經驗、官網與 Discord Bot 也都運行在免費方案上。"
   ]
 }

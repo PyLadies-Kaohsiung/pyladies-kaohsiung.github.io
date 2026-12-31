@@ -31,4 +31,4 @@ repos:
         entry: uv run scripts/build.py
         language: system
         pass_filenames: false
-        files: ^(data/(events|speakers)/.*\.json|data/(topics|locations)\.json|schemas/.*\.json|scripts/.*\.py)$
+        files: ^(data/(events|speakers)/.*\.json|data/(topics|locations|donors)\.json|schemas/.*\.json|scripts/.*\.py)$

@@ -3675,3 +3675,194 @@ button.event-card-action:disabled {
   display: inline-block;
   transition: transform 0.2s;
 }
+
+/* Page title with a one-line lead (support page). */
+.page-intro {
+  padding-top: 64px;
+  text-align: center;
+}
+
+.page-intro h1 {
+  margin: 0 0 12px;
+  font-size: 40px;
+  font-weight: 800;
+}
+
+.page-intro p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.page-intro + section {
+  padding-top: 56px;
+}
+
+/* ===================================================================
+   Donor thanks: one line on the homepage, yearly lists on the support page
+   =================================================================== */
+.donor-line {
+  padding: 14px 16px;
+  text-align: center;
+  line-height: 1.7;
+  background: color-mix(in srgb, var(--warm-color), transparent 93%);
+}
+
+.donor-line a {
+  color: var(--default-color);
+}
+
+.donor-line a:hover {
+  color: var(--warm-color-dark);
+}
+
+.donor-line b {
+  display: inline-block;
+  color: var(--heading-color);
+}
+
+.donor-line .bi-heart-fill {
+  margin-right: 8px;
+  color: var(--warm-color);
+}
+
+.donor-line .bi-arrow-right {
+  margin-left: 8px;
+}
+
+.donor-lists {
+  max-width: 760px;
+  text-align: center;
+  scroll-margin-top: 96px;
+}
+
+.donor-year {
+  margin-top: 56px;
+}
+
+.donor-year h3 {
+  margin: 0 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.donor-year ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.donor-year p {
+  margin: 12px 0 0;
+}
+
+/* ===================================================================
+   Open ledger page
+   =================================================================== */
+.support-links {
+  margin-top: 20px;
+}
+
+.ledger-status {
+  margin: 0 0 24px;
+  text-align: center;
+}
+
+.ledger-summary {
+  margin: 0 0 40px;
+  padding: 32px 40px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--accent-color), transparent 95%);
+}
+
+.ledger-summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.ledger-summary dt {
+  font-weight: 400;
+}
+
+.ledger-summary dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger-summary .is-total {
+  align-items: baseline;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 80%);
+  font-family: var(--heading-font);
+  color: var(--heading-color);
+}
+
+.ledger-summary .is-total dt {
+  font-weight: 700;
+}
+
+.ledger-summary .is-total dd {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ledger-sheet {
+  display: block;
+  width: 100%;
+  height: 480px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+  border-radius: 8px;
+}
+
+.ledger-intro {
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+.ledger-notes {
+  margin-top: 48px;
+  line-height: 1.8;
+}
+
+.ledger-notes h3 {
+  margin: 32px 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ledger-intro a,
+.ledger-notes a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ledger-notes ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.ledger-notes li + li {
+  margin-top: 4px;
+}
+
+.ledger-links {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+@media (max-width: 767px) {
+  .ledger-summary {
+    padding: 24px;
+  }
+}
