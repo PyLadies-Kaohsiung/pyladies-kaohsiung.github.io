@@ -1,0 +1,35 @@
+{
+  "event_id": "18",
+  "en_abbr": "pyladieskh202705",
+  "title": "Python 入門工作坊",
+  "datetimes": [
+    {
+      "timeslot": 1,
+      "datetime_start": "2027-05-22 09:00:00",
+      "datetime_end": "2027-05-22 18:00:00"
+    },
+    {
+      "timeslot": 2,
+      "datetime_start": "2027-05-23 09:00:00",
+      "datetime_end": "2027-05-23 16:30:00"
+    }
+  ],
+  "locations": [
+    "taipei-appier"
+  ],
+  "speakers": [
+    {
+      "timeslot": 1,
+      "speaker": "Robin"
+    },
+    {
+      "timeslot": 2,
+      "speaker": "MarsW"
+    }
+  ],
+  "topic_id": "python-tutorial-workshop",
+  "target_audiences": [
+    "零經驗",
+    "初學者"
+  ]
+}
