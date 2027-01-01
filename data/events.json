@@ -173,7 +173,7 @@
       {
         "id": "taipei-appier",
         "name": "Appier",
-        "address": "臺北市信義區松仁路123號",
+        "address": "臺北市信義區松仁路123號 (捷運象山站1號出口)",
         "is_online": false
       }
     ],
@@ -365,7 +365,7 @@
       {
         "id": "taipei-appier",
         "name": "Appier",
-        "address": "臺北市信義區松仁路123號",
+        "address": "臺北市信義區松仁路123號 (捷運象山站1號出口)",
         "is_online": false
       },
       {
@@ -449,7 +449,7 @@
       {
         "id": "taipei-dcard",
         "name": "Dcard",
-        "address": "台北市大安區光復南路 102 號 14 樓 (捷運國父紀念館站1號出口)",
+        "address": "台北市大安區光復南路102號14樓 (捷運國父紀念館站1號出口)",
         "is_online": false
       },
       {
@@ -651,7 +651,7 @@
       {
         "id": "taipei-appier",
         "name": "Appier",
-        "address": "臺北市信義區松仁路123號",
+        "address": "臺北市信義區松仁路123號 (捷運象山站1號出口)",
         "is_online": false
       },
       {
@@ -1346,7 +1346,7 @@
       {
         "id": "taipei-appier",
         "name": "Appier",
-        "address": "臺北市信義區松仁路123號",
+        "address": "臺北市信義區松仁路123號 (捷運象山站1號出口)",
         "is_online": false
       }
     ],
